@@ -1,0 +1,249 @@
+{
+  "fields": {
+    "intent": {
+      "type": "label",
+      "allowed": [
+        "bitemporal_change",
+        "crossmodal_fusion",
+        "sar_vqa",
+        "visual_grounding",
+        "scene_captioning",
+        "optical_vqa"
+      ]
+    },
+    "secondary_intents": {
+      "type": "set",
+      "allowed": [
+        "crossmodal_fusion",
+        "visual_grounding",
+        "scene_captioning"
+      ],
+      "unknown": "drop",
+      "exclude": "intent"
+    },
+    "entities": {
+      "type": "set",
+      "allowed": [
+        "runway",
+        "launchpad",
+        "building",
+        "maritime",
+        "flood",
+        "excavation",
+        "vegetation"
+      ],
+      "synonyms": {
+        "runway": [
+          "tarmac",
+          "airstrip",
+          "taxiway",
+          "hangar",
+          "apron",
+          "airfield",
+          "aircraft"
+        ],
+        "launchpad": [
+          "launch pad",
+          "propellant tank",
+          "umbilical tower",
+          "rocket"
+        ],
+        "building": [
+          "facility",
+          "structure",
+          "campus",
+          "house",
+          "village",
+          "construction"
+        ],
+        "maritime": [
+          "ship",
+          "vessel",
+          "tanker",
+          "boat",
+          "port",
+          "harbour",
+          "jetty",
+          "anchorage"
+        ],
+        "flood": [
+          "inundation",
+          "inland water",
+          "river",
+          "lake",
+          "reservoir",
+          "canal"
+        ],
+        "excavation": [
+          "trench",
+          "shaft",
+          "spoil pile",
+          "perimeter fence",
+          "earthwork"
+        ],
+        "vegetation": [
+          "forest",
+          "tree",
+          "crop",
+          "paddy",
+          "field",
+          "canopy",
+          "clearing"
+        ]
+      }
+    },
+    "temporal": {
+      "type": "pattern",
+      "nullable": true,
+      "pattern": "(?:Pre-Event|Post-Event|Epoch T1|Epoch T2|Now|Monsoon|(?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \\d{4})?|\\d{4}|\\d{4}-\\d{2}-\\d{2}|1 (?:Day|Week|Month|Year) Ago|(?:[2-9]|[1-9]\\d+) (?:Day|Week|Month|Year)s Ago) -> (?:Pre-Event|Post-Event|Epoch T1|Epoch T2|Now|Monsoon|(?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \\d{4})?|\\d{4}|\\d{4}-\\d{2}-\\d{2}|1 (?:Day|Week|Month|Year) Ago|(?:[2-9]|[1-9]\\d+) (?:Day|Week|Month|Year)s Ago)",
+      "rewrites": [
+        [
+          "\\s*->\\s*",
+          " -> "
+        ],
+        [
+          "^before -> after$",
+          "Pre-Event -> Post-Event"
+        ],
+        [
+          "\\bJan(?:uary)?\\b\\.?",
+          "January"
+        ],
+        [
+          "\\bFeb(?:ruary)?\\b\\.?",
+          "February"
+        ],
+        [
+          "\\bMar(?:ch)?\\b\\.?",
+          "March"
+        ],
+        [
+          "\\bApr(?:il)?\\b\\.?",
+          "April"
+        ],
+        [
+          "\\bmay\\b",
+          "May"
+        ],
+        [
+          "\\bJun(?:e)?\\b\\.?",
+          "June"
+        ],
+        [
+          "\\bJul(?:y)?\\b\\.?",
+          "July"
+        ],
+        [
+          "\\bAug(?:ust)?\\b\\.?",
+          "August"
+        ],
+        [
+          "\\bSep(?:tember)?\\b\\.?",
+          "September"
+        ],
+        [
+          "\\bOct(?:ober)?\\b\\.?",
+          "October"
+        ],
+        [
+          "\\bNov(?:ember)?\\b\\.?",
+          "November"
+        ],
+        [
+          "\\bDec(?:ember)?\\b\\.?",
+          "December"
+        ],
+        [
+          "\\bPre-Event\\b",
+          "Pre-Event"
+        ],
+        [
+          "\\bPost-Event\\b",
+          "Post-Event"
+        ],
+        [
+          "\\bEpoch T1\\b",
+          "Epoch T1"
+        ],
+        [
+          "\\bEpoch T2\\b",
+          "Epoch T2"
+        ],
+        [
+          "\\bNow\\b",
+          "Now"
+        ],
+        [
+          "\\bMonsoon\\b",
+          "Monsoon"
+        ],
+        [
+          "\\bDay ago\\b",
+          "Day Ago"
+        ],
+        [
+          "\\bDays ago\\b",
+          "Days Ago"
+        ],
+        [
+          "\\bWeek ago\\b",
+          "Week Ago"
+        ],
+        [
+          "\\bWeeks ago\\b",
+          "Weeks Ago"
+        ],
+        [
+          "\\bMonth ago\\b",
+          "Month Ago"
+        ],
+        [
+          "\\bMonths ago\\b",
+          "Months Ago"
+        ],
+        [
+          "\\bYear ago\\b",
+          "Year Ago"
+        ],
+        [
+          "\\bYears ago\\b",
+          "Years Ago"
+        ]
+      ],
+      "generous_rewrites": [
+        [
+          "\\blast Day\\b",
+          "1 Day Ago"
+        ],
+        [
+          "\\blast Week\\b",
+          "1 Week Ago"
+        ],
+        [
+          "\\blast Month\\b",
+          "1 Month Ago"
+        ],
+        [
+          "\\blast Year\\b",
+          "1 Year Ago"
+        ]
+      ]
+    },
+    "cloud_piercing_required": {
+      "type": "bool"
+    }
+  },
+  "requires": [
+    {
+      "if": {
+        "cloud_piercing_required": true
+      },
+      "value": "crossmodal_fusion",
+      "in": [
+        "intent",
+        "secondary_intents"
+      ],
+      "generous_add": "secondary_intents"
+    }
+  ]
+}

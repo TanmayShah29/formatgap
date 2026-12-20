@@ -1,0 +1,2 @@
+# The test set is hashed byte for byte, so never rewrite line endings.
+*.jsonl -text
