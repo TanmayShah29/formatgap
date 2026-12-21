@@ -15,6 +15,8 @@ same rules, scores again, and splits the gain:
 
 Everything comes with paired bootstrap intervals, because both models answered the same items.
 
+Case study: [a Qwen2.5-1.5B router fine-tune](docs/case-study-satquery-router.md), where format explains only 12% to 19% of the gain.
+
 ## Quickstart
 
 ```bash
