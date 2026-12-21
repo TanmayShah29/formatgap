@@ -17,10 +17,8 @@ Everything comes with paired bootstrap intervals, because both models answered t
 
 ## Quickstart
 
-It is not on PyPI yet. From a clone:
-
 ```bash
-pip install .
+pip install formatgap
 ```
 
 You need a test set and one output file per model, all JSONL with the same ids.
